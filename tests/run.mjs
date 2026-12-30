@@ -1,7 +1,7 @@
 /* Browser test of the whole site. Run: npm test. SHOTS=/some/dir also saves screenshots.
    A headless Chromium opens index.html from the file system, the same way a student would. */
 import { chromium } from 'playwright'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), base = 'file://' + root + '/index.html';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), base = process.env.BASE || 'file://' + root + '/index.html';
 const exe = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', shots = process.env.SHOTS;
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const b = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {});

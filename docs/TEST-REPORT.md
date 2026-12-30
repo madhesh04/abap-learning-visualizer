@@ -19,7 +19,7 @@ Features tested: menu, quick navigation, breadcrumb, back button, search with fi
 
 - Escape in the search box cleared the text but did not close the search.
 - The practical challenges in the quiz did not start.
-- Three pages were wider than a phone screen.
+- Two pages were wider than a phone screen.
 - The progress link in the top bar was too small for touch.
 - A selected code line lost its colour while the mouse was over it.
 
