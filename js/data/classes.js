@@ -185,7 +185,7 @@
           B.h('What the database checks, and what it does not'), B.table(['Rule', 'Checked by ABAP SQL?'], [['Primary key is unique', 'Yes. Single row: sy-subrc 4. `FROM TABLE`: exception `CX_SY_OPEN_SQL_DB`'], ['Value fits the type', 'Yes'], ['Foreign key: the customer exists', 'No. Check it with a SELECT before the INSERT'], ['Fixed values of a domain', 'No'], ['Client', 'Handled for you: the current client is used, and a value in the client field is ignored']]),
           B.note('info', 'SAP LUW', 'Long business transactions use an additional concept, the SAP LUW, which collects changes over several database LUWs and writes them at the end. You meet it again with RAP.')],
         related: ['classes/fill', 'classes/sql'], sources: ['commit', 'rollback', 'dbcommit', 'insertsrc'] },
-      { id: 'fill', title: 'Practical: fill the Book Shop tables', short: 'ZCL_D3_FILL_00', level: 'Fundamental', lead: 'The complete class that writes three customers and six orders. All later lessons use these rows.',
+      { id: 'fill', title: 'Practical: fill the Book Shop tables', short: 'Fill the shop tables', level: 'Fundamental', lead: 'The complete class that writes three customers and six orders. All later lessons use these rows.',
         goals: ['go from an internal table to a database table', 'show success and failure messages', 'check the result in the data preview'], kw: 'ZCL_D3_FILL_00 sample data insert duplicate key data preview',
         blocks: [B.viz('opFlow', {}, 'The way of the data', 'Select a station to see what is there at that moment.'),
           B.code('fill'),

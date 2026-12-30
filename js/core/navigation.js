@@ -5,6 +5,7 @@
     { title: 'Start', items: [['Dashboard', 'dashboard', 'home'], ['Learning Roadmap', 'roadmap', 'map']] },
     { title: 'Dictionary and data', items: [['ABAP Dictionary', 'learn/ddic', 'dictionary'], ['Annotations Explorer', 'annotations', 'at'], ['Data Types Explorer', 'types', 'types'], ['Database Tables', 'learn/tables', 'table'], ['Internal Tables', 'learn/itabs', 'layers'], ['ABAP Classes', 'learn/classes', 'code']] },
     { title: 'Core Data Services', items: [['CDS Fundamentals', 'learn/cds', 'view'], ['Advanced CDS', 'learn/advanced', 'advanced'], ['CDS Associations', 'learn/associations', 'link'], ['CDS Extensions', 'learn/extensions', 'extend']] },
+    { title: 'Day 4', items: [['SELECT and joins', 'learn/day4/joins', 'link'], ['Analytical CDS', 'learn/day4/analytical', 'chart'], ['Coding challenge', 'learn/day4/challenge', 'code'], ['Timed exam practice', 'learn/day4/exam', 'timer'], ['University theory', 'learn/day4/theory', 'book'], ['Knowledge check', 'learn/day4/check', 'quiz']] },
     { title: 'Practice', items: [['Practical Lab', 'lab', 'lab'], ['Code Reference', 'reference', 'book'], ['Quiz & Assessment', 'quiz', 'quiz']] }
   ];
   AV.renderNav = () => {
@@ -27,9 +28,9 @@
   AV.renderNavProgress = () => {
     $$('[data-pc]').forEach(el => {
       const id = el.dataset.pc.replace('learn/', '');
-      const p = el.dataset.pc === 'lab' && AV.labSteps ? { done: AV.labSteps.filter(s => AV.store.get('steps')[s.id]).length, total: AV.labSteps.length } : AV.moduleProgress(id);
-      el.textContent = p && p.done ? `${p.done}/${p.total}` : ''; el.classList.toggle('full', !!p && p.done === p.total);
-      if (p && p.done) el.setAttribute('aria-label', `${p.done} of ${p.total} done`);
+      const p = el.dataset.pc === 'lab' && AV.labSteps ? { done: AV.labSteps.filter(s => AV.store.get('steps')[s.id]).length, total: AV.labSteps.length } : AV.topics[id] ? { done: AV.store.get('done')[id] ? 1 : 0, total: 1, one: true } : AV.moduleProgress(id);
+      el.textContent = p && p.done ? (p.one ? 'done' : `${p.done}/${p.total}`) : ''; el.classList.toggle('full', !!p && p.done === p.total);
+      if (p && p.done && !p.one) el.setAttribute('aria-label', `${p.done} of ${p.total} done`);
     });
     const o = AV.overall(), m = $('#progress');
     m.querySelector('b').textContent = o.pct + '%'; m.querySelector('i').style.width = o.pct + '%';

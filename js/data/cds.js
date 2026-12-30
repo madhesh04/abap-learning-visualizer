@@ -12,7 +12,7 @@
     ['  key customer_id   as CustomerId,', '`key` marks the element that identifies a row. `customer_id` is the table field, `CustomerId` is its new name (alias).'],
     ['      customer_name as CustomerName,', 'A normal element with an alias that is easier to read.'], ['      city          as City', 'The last element. No comma after it.'], ['}', 'Ends the element list. The client field is not listed: CDS handles the client for you.']],
     out: { head: ['CustomerId', 'CustomerName', 'City'], rows: S.customers.map(c => [c.id, c.name, c.city]) } });
-  AV.registerMain('cds-read', 'ZCL_D3_READVIEW_00', { title: 'Read a CDS view in ABAP', topic: 'cds/first-view', level: 'Fundamental', db: true, needsCds: true, segs: [
+  AV.registerMain('cds-read', 'ZCL_D3_READVIEW_00', { title: 'Read a CDS view in ABAP', topic: 'cds/first-view', level: 'Fundamental', db: true, needsCds: 'table', segs: [
     ['    SELECT CustomerId, CustomerName, City\n      FROM ZD3_I_CUSTOMER_00\n      WHERE City <> \'Mumbai\'\n      ORDER BY CustomerName\n      INTO TABLE @DATA(customers).', 'A view is read exactly like a table. The names are the aliases of the view. `ORDER BY` belongs here, in the reading program.'],
     ['    LOOP AT customers INTO DATA(customer).\n      out->write( |{ customer-CustomerId } { customer-CustomerName }, { customer-City }| ).\n    ENDLOOP.', 'Work with the rows as usual.']], out: '0001 Asha, Vadodara\n0002 Ravi, Chennai' });
 
@@ -59,7 +59,7 @@
           B.p('The object you create is a **data definition**. It contains the source text of exactly one CDS entity.'),
           B.h('Use it in ABAP'), B.code('cds-read')],
         exercise: { task: 'Change the alias `City` to `HomeTown`, activate, and look at the preview. What has to change in the reading class?', hint: 'Every program that uses the old name `City` gets a syntax error. That is why names should be chosen carefully. Change it back afterwards.' }, related: ['cds/clauses', 'classes/fill'], sources: ['defve', 'cdsselect'] },
-      { id: 'vs', title: 'CDS view, table, SELECT, old CDS view', short: 'What is the difference?', level: 'Fundamental', lead: 'Three comparisons that come up in every course and every interview.',
+      { id: 'vs', title: 'CDS view, table, SELECT, old CDS view', short: 'Types, tables and views compared', level: 'Fundamental', lead: 'Three comparisons that come up in every course and every interview.',
         goals: ['tell a view from a table', 'say when a SELECT in ABAP is enough', 'explain why view entities replaced CDS DDIC-based views'], kw: 'comparison CDS view entity DDIC-based view define view sqlViewName traditional table ABAP SELECT',
         blocks: [
           B.h('CDS view or database table'), B.table(['', 'Database table', 'CDS view entity'], [['Stores rows', 'Yes', 'No, it reads them from its source'], ['Writing', '`INSERT`, `UPDATE`, `MODIFY`, `DELETE`', 'Not possible'], ['Can contain', 'Fields and keys', 'Calculations, joins, associations, filters, annotations'], ['Defined with', '`define table`', '`define view entity`']]),

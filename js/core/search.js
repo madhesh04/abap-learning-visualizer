@@ -53,6 +53,7 @@
     q.addEventListener('input', show);
     $('#sc').addEventListener('change', e => { cat = e.target.value; show(); }); $('#sl').addEventListener('change', e => { level = e.target.value; show(); });
     q.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); d.close(); return; }   // a search field would only clear its text
       const items = $$('a', list);
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!items.length) return; sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((a, i) => a.setAttribute('aria-selected', i === sel)); items[sel].scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', 'sr' + sel); }
       if (e.key === 'Enter' && items[sel]) { e.preventDefault(); location.hash = items[sel].getAttribute('href'); d.close(); }

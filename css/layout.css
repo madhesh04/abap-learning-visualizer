@@ -24,7 +24,7 @@ kbd { font: 400 .8rem var(--mono); border: 1px solid var(--line-2); border-radiu
 .top select { height: 2.4rem; max-width: 12rem; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--surface); padding: 0 .5rem; }
 .numbox { display: flex; align-items: center; gap: .4rem; white-space: nowrap; font-size: .92rem; color: var(--ink-2); }
 .numbox input { width: 3.2rem; height: 2.4rem; text-align: center; font: 700 1rem var(--mono); border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--surface); color: var(--ink); }
-.meter { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--ink-2); font-size: .92rem; }
+.meter { min-height: 2.4rem; display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--ink-2); font-size: .92rem; }
 .meter span { width: 4.5rem; height: .5rem; background: var(--line); border-radius: 9px; overflow: hidden; display: block; }
 .meter i { display: block; height: 100%; background: var(--ok); }
 .meter b { font-variant-numeric: tabular-nums; min-width: 2.4em; }
