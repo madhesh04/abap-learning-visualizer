@@ -23,7 +23,8 @@ AV.store = (() => {
     get: k => data[k],
     set(k, v) { data[k] = v; save(); },
     toggle(bucket, id, on) { if (on) data[bucket][id] = 1; else delete data[bucket][id]; save(); },
-    resetProgress() { data.done = {}; data.steps = {}; data.quiz = {}; data.last = null; save(); }
+    resetProgress() { data.done = {}; data.steps = {}; data.quiz = {}; data.last = null; delete data.day4; save();
+      try { sessionStorage.removeItem('abap-visualizer-day4-timer'); } catch (e) { /* ignore */ } }
   };
 })();
 

@@ -1,0 +1,5 @@
+/* small parts used inside visualizers */
+.pick { display: grid; gap: .3rem; } .prow { display: flex; gap: .55rem; align-items: center; text-align: left; width: 100%; min-height: 2.3rem; padding: .25rem .6rem; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); cursor: pointer; font-size: .95rem; } .prow:hover { border-color: var(--accent); } .prow[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); } .prow b { font-family: var(--mono); font-size: .92rem; } .prow .ty { margin-left: auto; font: 400 .88rem var(--mono); color: var(--ink-2); } .kc { width: 1.25rem; display: inline-grid; color: var(--tab); }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1rem; } .kv dt { font-weight: 600; color: var(--ink-2); } @media (max-width: 480px) { .kv { grid-template-columns: 1fr; gap: .1rem; } .kv dd { margin-bottom: .5rem; } }
+.svgd { width: 100%; max-width: 44rem; height: auto; font: 400 15px var(--sans); }
+.ftile { display: grid; gap: .2rem; }

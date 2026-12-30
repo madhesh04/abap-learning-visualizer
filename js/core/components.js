@@ -21,7 +21,7 @@
     return `<div class="tablewrap" tabindex="0" role="region" aria-label="${esc(AV.plain(opts.caption || 'Table'))}"><table class="${opts.data ? 'data' : ''}">${opts.caption ? `<caption>${t(opts.caption)}</caption>` : ''}
       <thead><tr>${head.map((h, i) => `<th scope="col"${num.has(i) ? ' class="num"' : ''}>${t(h)}</th>`).join('')}</tr></thead>
       <tbody>${rows.length ? rows.map((r, i) => `<tr class="${opts.mark ? opts.mark(r, i) || '' : ''}">${r.map((c, j) => c === null
-      ? '<td class="null">null</td>' : `<td${num.has(j) ? ' class="num"' : ''}>${t(c)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${head.length}" class="empty">No rows</td></tr>`}</tbody></table></div>`;
+      ? `<td class="null${num.has(j) ? ' num' : ''}">null</td>` : `<td${num.has(j) ? ' class="num"' : ''}>${t(c)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${head.length}" class="empty">No rows</td></tr>`}</tbody></table></div>`;
   };
 
   const LANG = { abap: 'ABAP', cds: 'CDS', ddl: 'Dictionary DDL', dcl: 'CDS access control', mde: 'Metadata extension', sql: 'SQLScript' };
