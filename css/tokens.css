@@ -1,0 +1,32 @@
+@font-face { font-family: '72'; src: url('../assets/fonts/72-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: '72'; src: url('../assets/fonts/72-Semibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: '72'; src: url('../assets/fonts/72-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: '72 Mono'; src: url('../assets/fonts/72Mono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: '72 Mono'; src: url('../assets/fonts/72Mono-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+/* Colour rule: each layer of the ABAP stack keeps one colour in every diagram.
+   dic = Dictionary types, tab = database table, mem = program memory, cds = CDS, abap = classes */
+:root {
+  --sans: '72', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: '72 Mono', Consolas, 'Cascadia Mono', Menlo, monospace;
+  --r-s: 6px; --r-m: 10px; --r-l: 14px;
+  --side: 16.5rem; --top: 3.75rem;
+}
+:root, [data-theme='light'] {
+  color-scheme: light;
+  --bg: #f2f5f8; --surface: #ffffff; --raise: #f7f9fb; --line: #d5dde5; --line-2: #a9b6c3;
+  --ink: #17293b; --ink-2: #465a6e; --accent: #0057c2; --accent-ink: #ffffff; --accent-soft: #e3eefc;
+  --ok: #1d6f3f; --ok-soft: #e2f3e8; --bad: #b3261e; --bad-soft: #fceae8; --warn: #8a5300; --warn-soft: #fdf1dc;
+  --dic: #6b3fa0; --dic-s: #f1eafa; --tab: #8a5300; --tab-s: #fdf0d9; --mem: #a02a63; --mem-s: #fae8f0; --cds: #0057c2; --cds-s: #e3eefc; --abap: #17695f; --abap-s: #ddf2ee;
+  --code-bg: #fbfcfe; --code-sel: #dfebfb; --c-kw: #0057c2; --c-str: #1d6f3f; --c-com: #5e7082; --c-num: #a02a63; --c-ann: #6b3fa0; --c-typ: #17695f; --c-enum: #8a5300;
+  --shadow: 0 1px 2px rgb(23 41 59 / .06), 0 3px 10px rgb(23 41 59 / .05);
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #11171d; --surface: #1a2229; --raise: #202a33; --line: #313d49; --line-2: #56687a;
+  --ink: #e9eef4; --ink-2: #aebccb; --accent: #6cb4ff; --accent-ink: #0b1c2e; --accent-soft: #1b3350;
+  --ok: #7fd6a0; --ok-soft: #173526; --bad: #ff9d94; --bad-soft: #43201e; --warn: #f3bd64; --warn-soft: #3b2c12;
+  --dic: #c9a6f7; --dic-s: #33264a; --tab: #f3bd64; --tab-s: #3b2c12; --mem: #f79dc4; --mem-s: #45203a; --cds: #6cb4ff; --cds-s: #1b3350; --abap: #6fd3c4; --abap-s: #143b37;
+  --code-bg: #141b21; --code-sel: #20364f; --c-kw: #6cb4ff; --c-str: #8fd9a8; --c-com: #8b9caf; --c-num: #f79dc4; --c-ann: #c9a6f7; --c-typ: #6fd3c4; --c-enum: #f3bd64;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3);
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABAP Learning Visualizer</title>
+<meta name="description" content="Interactive lessons on the ABAP Dictionary, internal tables, ABAP SQL and CDS view entities for SAP S/4HANA 2023 and Eclipse ADT.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/day4.css">
+</head>
+<body>
+<a class="skip" href="#view" onclick="event.preventDefault();var h=document.querySelector('#view h1');if(h){h.tabIndex=-1;h.focus()}">Skip to content</a>
+<header class="top">
+  <button class="icb" id="menu" aria-label="Open the menu" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#/dashboard" aria-label="ABAP Learning Visualizer, home"><img src="assets/logo.svg" alt="" width="32" height="32"><span>ABAP Visualizer</span></a>
+  <button class="searchbtn" id="open-search" aria-label="Search the site"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 17a6.500 6.500 0 100-13 6.500 6.500 0 000 13zM15.500 15.500L20 20"/></svg><span>Search annotations, types, syntax, errors</span><kbd>/</kbd></button>
+  <div class="sp"></div>
+  <label class="quickbox"><span class="sr">Quick navigation</span><select id="quick"></select></label>
+  <label class="numbox" title="Every object name on the site ends in this number"><span>Your number</span><input id="num" maxlength="3" autocomplete="off" aria-label="Your student number. Object names end in it."></label>
+  <a class="meter" id="progress" href="#/roadmap"><span><i></i></span><b>0%</b></a>
+  <button class="icb" id="size"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18L8 6l5 12M4.700 14h6.600M15 18l3-7.500 3 7.500M16 15.500h4"/></svg></button>
+  <button class="icb" id="theme"></button>
+</header>
+<nav class="side" id="nav" aria-label="Main"></nav>
+<div id="scrim"></div>
+<main id="view"></main>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<dialog class="search" id="search" aria-label="Search"></dialog>
+<noscript>This learning site needs JavaScript.</noscript>
+<script src="js/core/ns.js"></script>
+<script src="js/core/icons.js"></script>
+<script src="js/core/highlight.js"></script>
+<script src="js/core/components.js"></script>
+<script src="js/data/bookshop.js"></script>
+<script src="js/data/sources.js"></script>
+<script src="js/data/dictionary.js"></script>
+<script src="js/data/tables.js"></script>
+<script src="js/data/itabs.js"></script>
+<script src="js/data/classes.js"></script>
+<script src="js/data/cds.js"></script>
+<script src="js/data/advanced.js"></script>
+<script src="js/data/associations.js"></script>
+<script src="js/data/extensions.js"></script>
+<script src="js/data/annotations.js"></script>
+<script src="js/data/types.js"></script>
+<script src="js/data/project.js"></script>
+<script src="js/data/errors.js"></script>
+<script src="js/data/keywords.js"></script>
+<script src="js/data/quiz.js"></script>
+<script src="js/data/day4.js"></script>
+<script src="js/data/day4-quiz.js"></script>
+<script src="js/visualizers/dictionary.js"></script>
+<script src="js/visualizers/data.js"></script>
+<script src="js/visualizers/cds.js"></script>
+<script src="js/visualizers/advanced.js"></script>
+<script src="js/visualizers/day4.js"></script>
+<script src="js/pages/learn.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/explorers.js"></script>
+<script src="js/pages/lab.js"></script>
+<script src="js/pages/reference.js"></script>
+<script src="js/pages/quiz.js"></script>
+<script src="js/core/navigation.js"></script>
+<script src="js/core/search.js"></script>
+<script src="js/core/app.js"></script>
+</body>
+</html>
