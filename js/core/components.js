@@ -25,10 +25,11 @@
   };
 
   const LANG = { abap: 'ABAP', cds: 'CDS', ddl: 'Dictionary DDL', dcl: 'CDS access control', mde: 'Metadata extension', sql: 'SQLScript' };
-  const codeLines = (def) => {
-    const lines = AV.highlightLines(AV.suffix(def.text), def.lang === 'abap' ? 'abap' : 'cds');
+  const segsOf = fig => { const d = AV.code[fig.dataset.code]; return fig.dataset.full ? d.full : d.segs; };
+  const codeLines = (def, segs) => {
+    const lines = AV.highlightLines(AV.suffix(segs.map(s => s[0]).join('\n')), def.lang === 'abap' ? 'abap' : 'cds');
     let n = 0;
-    return def.segs.map((s, si) => {
+    return segs.map((s, si) => {
       const count = s[0].split('\n').length;
       const html = lines.slice(n, n + count).map((l, i) => `<span class="ln" data-seg="${si}"><span class="no" aria-hidden="true">${n + i + 1}</span><span class="tx">${l || ' '}</span></span>`).join('');
       n += count;
@@ -44,10 +45,11 @@
     return `<figure class="code" data-code="${id}">
       <figcaption><span class="langtag l-${d.lang}">${LANG[d.lang]}</span><span class="fname">${esc(AV.suffix(d.object || d.title))}</span>
         <span class="grow"></span>
+        ${d.full ? `<button class="btn ghost sm" data-act="full" aria-pressed="false">Full class</button>` : ''}
         ${opts.explorer ? `<button class="btn ghost sm" data-act="reset-code">${icon('reset')}Reset</button>` : ''}
-        <button class="btn ghost sm" data-act="copy">${icon('copy')}<span>Copy</span></button></figcaption>
+        <button class="btn ghost sm" data-act="copy">${icon('copy')}<span>${d.full ? 'Copy class' : 'Copy'}</span></button></figcaption>
       <div class="codegrid${explained ? ' has-exp' : ''}">
-        <pre class="src" ${explained ? 'role="listbox" tabindex="0"' : 'tabindex="0"'} aria-label="${esc(AV.plain(d.title))}${explained ? '. Use the arrow keys to move between explained lines.' : ''}">${codeLines(d)}</pre>
+        <pre class="src" ${explained ? 'role="listbox" tabindex="0"' : 'tabindex="0"'} aria-label="${esc(AV.plain(d.title))}${explained ? '. Use the arrow keys to move between explained lines.' : ''}">${codeLines(d, d.segs)}</pre>
         ${explained ? `<div class="exp" aria-live="polite">${expDefault(d)}</div>` : ''}
       </div>
       ${d.run && !opts.bare ? `<div class="runhint">${icon('play')}<span>${t(d.run)}</span></div>` : ''}
@@ -106,7 +108,7 @@
     const segs = AV.$$('.seg[role]', fig);
     segs.forEach(s => s.setAttribute('aria-selected', s.dataset.seg === String(i)));
     if (i === null) { exp.innerHTML = expDefault(d); return; }
-    const s = d.segs[i], first = s[0].split('\n').filter(x => x.trim());
+    const s = segsOf(fig)[i], first = s[0].split('\n').filter(x => x.trim());
     exp.innerHTML = `<p class="exp-h">${first.length > 1 ? 'These lines' : 'This line'}</p><p>${t(s[1])}</p>`;
   };
   document.addEventListener('click', e => {
@@ -114,6 +116,11 @@
     if (seg && !String(getSelection())) AV.selectSeg(seg.closest('.code'), seg.dataset.seg);
     const b = e.target.closest('[data-act="copy"]');
     if (b) copy(AV.suffix(AV.code[b.closest('.code').dataset.code].text), b);
+    const fl = e.target.closest('[data-act="full"]');
+    if (fl) {
+      const f = fl.closest('.code'), d = AV.code[f.dataset.code], on = !f.dataset.full; if (on) f.dataset.full = '1'; else delete f.dataset.full;
+      fl.setAttribute('aria-pressed', on); fl.textContent = on ? 'Main lines only' : 'Full class'; AV.$('.src', f).innerHTML = codeLines(d, segsOf(f)); AV.selectSeg(f, null);
+    }
     const r = e.target.closest('[data-act="reset-code"]');
     if (r) { const f = r.closest('.code'); AV.selectSeg(f, null); AV.$('.src', f).scrollTo(0, 0); AV.announce('Example reset'); }
   });
@@ -133,9 +140,9 @@
       const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } ta.remove(); btn.focus();
     }
-    const l = AV.$('span', btn); l.textContent = ok ? 'Copied' : 'Press Ctrl+C'; btn.classList.toggle('ok', ok);
+    const l = AV.$('span', btn), was = l.dataset.was || l.textContent; l.dataset.was = was; l.textContent = ok ? 'Copied' : 'Press Ctrl+C'; btn.classList.toggle('ok', ok);
     AV.announce(ok ? 'Code copied' : 'Copy failed');
-    setTimeout(() => { l.textContent = 'Copy'; btn.classList.remove('ok'); }, 1600);
+    setTimeout(() => { l.textContent = was; btn.classList.remove('ok'); }, 1600);
   }
   AV.copyText = copy;
 })();

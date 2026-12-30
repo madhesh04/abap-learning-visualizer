@@ -2,7 +2,7 @@
 (() => {
   const { $, $$, t, esc, icon, grid, shop } = AV;
   const arr = l => `<span class="arr">${icon('chevron')}${l ? `<span>${l}</span>` : ''}</span>`;
-  const node = (cls, small, name, text, id, on) => `<button type="button" class="node ${cls}" data-n="${id}" aria-pressed="${!!on}"><small>${small}</small><b>${esc(AV.suffix(name))}</b>${text ? `<span>${t(text)}</span>` : ''}</button>`;
+  const node = (cls, small, name, text, id, on) => `<button type="button" class="node ${cls}" data-n="${id}" aria-pressed="${!!on}"><small>${small}</small><b>${esc(AV.suffix(name)).replace(/([_-])/g, '$1<wbr>')}</b>${text ? `<span>${t(text)}</span>` : ''}</button>`;
   AV.vizArrow = arr; AV.vizNode = node;
   /* Clickable chain of nodes with one detail panel. */
   AV.nodeChain = (root, nodes, opts = {}) => {

@@ -31,7 +31,7 @@ AV.store = (() => {
 /* ---------- student number: every _00 object name follows it ---------- */
 AV.suffix = s => {
   const n = AV.store.get('suffix');
-  return n === '00' ? s : String(s).replace(/\b((?:ZD[34]|ZCL_D[34]|ZX_D[34])_[A-Z0-9_]*?)_00\b/gi, '$1_' + n);
+  return n === '00' ? s : String(s).replace(/\b((?:ZD[34]|Z(?:CL|IF|X)_D[34])_[A-Z0-9_]*?)_00\b/gi, '$1_' + n);
 };
 
 /* ---------- inline text: `code`, **bold**, [label](#/route or https://...) ---------- */
@@ -45,6 +45,17 @@ AV.plain = s => AV.suffix(String(s)).replace(/[`*]/g, '').replace(/\[([^\]]+)\]\
 /* ---------- registration helpers ---------- */
 /* segs: [[code text, explanation], ...]. Each segment is one explained block of lines. */
 AV.registerCode = (id, def) => { def.id = id; def.text = def.segs.map(s => s[0]).join('\n'); AV.code[id] = def; };
+/* Lines for the main method only. The page shows these lines; Copy and "Full class" give the complete runnable class. */
+AV.registerMain = (id, cls, def) => {
+  const n = cls.toLowerCase();
+  def.lang = 'abap'; def.object = cls;
+  const body = def.segs;
+  def.full = [[`CLASS ${n} DEFINITION PUBLIC FINAL CREATE PUBLIC.\n  PUBLIC SECTION.\n    INTERFACES if_oo_adt_classrun.\nENDCLASS.`, 'The definition. The interface makes the class runnable with F9.'], ['', ''],
+    [`CLASS ${n} IMPLEMENTATION.\n  METHOD if_oo_adt_classrun~main.`, 'The code that runs starts here.'], ...body, ['  ENDMETHOD.\nENDCLASS.', 'End of the method and of the class.']];
+  def.segs = body.map(s => [s[0].replace(/^ {4}/gm, ''), s[1]]);   // shown without the indentation of the method
+  AV.registerCode(id, def); def.text = def.full.map(s => s[0]).join('\n');
+  def.run = def.run || `Create a class \`${cls}\`, paste the full class, activate with **Ctrl+F3** and run it with **F9**.`;
+};
 AV.registerModule = mod => {
   mod.topics = mod.topics || [];
   AV.modules.push(mod);
