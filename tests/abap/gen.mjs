@@ -5,8 +5,9 @@ const plan=[]; let i=0;
 const skipped=[]; // needs a real CDS feature, or an SQL expression type the emulator does not know
 // quiz questions "What does this code write?": run the snippet and compare it with the right answer
 for(const q of AV.quiz.filter(q=>q.out)) AV.code['quiz-'+q.id]={id:'quiz-'+q.id,lang:'abap',topic:'quiz',out:q.o[q.a],text:`CLASS zcl_q DEFINITION PUBLIC FINAL CREATE PUBLIC.\n  PUBLIC SECTION.\n    INTERFACES if_oo_adt_classrun.\nENDCLASS.\nCLASS zcl_q IMPLEMENTATION.\n  METHOD if_oo_adt_classrun~main.\n${q.code.join('\n')}\n  ENDMETHOD.\nENDCLASS.`};
-for(const c of Object.values(AV.code)){ if(c.lang!=='abap'||c.frag) continue; const m=c.text.match(/^CLASS (\w+) DEFINITION/i); if(!m) continue; if(/day4/.test(c.topic||'')) continue; if(c.needsCds===true||c.id==='adv-explain'||/BY DATABASE FUNCTION/i.test(c.text)){skipped.push(c.id);continue;}
- const run=/if_oo_adt_classrun~main/.test(c.text)&&typeof c.out==='string'; let n=m[1].toLowerCase(), txt=c.text; if(run){ const nn='zcl_t'+(++i); txt=txt.replaceAll(new RegExp('\\b'+n+'\\b','gi'),nn); n=nn; plan.push({id:c.id,cls:nn,out:c.out,db:c.db||''}); }
+for(const c of Object.values(AV.code)){ if(c.lang!=='abap'||c.frag) continue; const m=c.text.match(/^CLASS (\w+) DEFINITION/i); if(!m) continue; if(/day4/.test(c.topic||'')) continue; if(c.needsCds===true||['adv-explain','d5-totals','d5-functions'].includes(c.id)||/BY DATABASE (FUNCTION|PROCEDURE)|cx_amdp_error/i.test(c.text)){skipped.push(c.id);continue;}
+ const run=/if_oo_adt_classrun~main/.test(c.text)&&typeof c.out==='string'; let n=m[1].toLowerCase(), txt=c.text; txt=txt.replace(/INSERT (\w+) FROM TABLE @\( VALUE #\(\n([\s\S]*?) \) \)\./g,(x,t,r)=>`DATA t_${t} TYPE STANDARD TABLE OF ${t} WITH DEFAULT KEY.\n    t_${t} = VALUE #(\n${r} ).\n    INSERT ${t} FROM TABLE @t_${t}.`); // the emulator cannot infer the type of # here
+  if(run){ const nn='zcl_t'+(++i); txt=txt.replaceAll(new RegExp('\\b'+n+'\\b','gi'),nn); n=nn; plan.push({id:c.id,cls:nn,out:c.out,db:c.db||''}); }
  fs.writeFileSync(`w/src/${n}.clas.abap`,txt+'\n'); fs.writeFileSync(`w/src/${n}.clas.xml`,cx(n)); }
 for(const t of tables) fs.writeFileSync(`w/src/${t}.tabl.xml`,xml(t));
 fs.writeFileSync('w/src/zcl_out.clas.abap',`CLASS zcl_out DEFINITION PUBLIC FINAL CREATE PUBLIC.

@@ -27,7 +27,7 @@
   const LANG = { abap: 'ABAP', cds: 'CDS', ddl: 'Dictionary DDL', dcl: 'CDS access control', mde: 'Metadata extension', sql: 'SQLScript' };
   const segsOf = fig => { const d = AV.code[fig.dataset.code]; return fig.dataset.full ? d.full : d.segs; };
   const codeLines = (def, segs) => {
-    const lines = AV.highlightLines(AV.suffix(segs.map(s => s[0]).join('\n')), def.lang === 'abap' ? 'abap' : 'cds');
+    const lines = AV.highlightLines(AV.suffix(segs.map(s => s[0]).join('\n')), def.lang === 'abap' || def.lang === 'sql' ? def.lang : 'cds');
     let n = 0;
     return segs.map((s, si) => {
       const count = s[0].split('\n').length;

@@ -1,0 +1,36 @@
+/* Day 5. Uses the classes of day4.css and the core files. */
+.langtag.l-sql { background: var(--tab-s); color: var(--tab); }
+.src .ln.d5-new { background: var(--ok-soft); } .src .ln.d5-new .no { color: var(--ok); font-weight: 700; } .src .ln.d5-on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+[data-viz^='day5'] .d4-say ul { margin: 0; }
+.d5-code, .d5-mem, .d5-side, .d5-ask { min-width: 0; } .d5-mem, .d5-side, .d5-ask { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
+
+/* builder */
+.d5-steps { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; } .d5-steps button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.6rem; padding: .3rem .9rem .3rem .4rem; border: 1px solid var(--line-2); border-radius: 99px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.d5-steps b { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--raise); } .d5-steps button:disabled { cursor: default; color: var(--ink-2); border-style: dashed; } .d5-steps [aria-current] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; } .d5-steps i { color: var(--ok); display: inline-flex; }
+.d5-q { display: grid; gap: .7rem; } .d5-qt { font-size: 1.08rem; } .d5-qt:focus, .d5-ask .d4-say:focus { outline: none; }
+.d5-opts { display: flex; flex-wrap: wrap; gap: .6rem; } .d5-opt { min-height: 2.9rem; padding: .4rem 1.2rem; border: 1px solid var(--line-2); border-radius: var(--r-m); background: var(--surface); color: var(--ink); font-weight: 600; cursor: pointer; display: inline-flex; gap: .5rem; align-items: center; } .d5-opt:hover:enabled { border-color: var(--accent); background: var(--raise); } .d5-opt:disabled { cursor: default; color: var(--ink-2); font-weight: 400; }
+.d5-opt.right:disabled { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); font-weight: 700; } .d5-opt.wrong:disabled { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+
+/* functions */
+.d5-in .field { flex: 1 1 11rem; max-width: 16rem; } .d5-in .input { width: 100%; } .d5-out { display: grid; gap: .2rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--raise); } .d5-val code { font-size: 1.5rem; font-weight: 600; background: none; padding: 0; overflow-wrap: anywhere; }
+
+/* variables */
+.d5-vars { display: flex; flex-wrap: wrap; gap: .6rem; } .d5-vars p { display: inline-flex; gap: .7rem; align-items: center; padding: .4rem .8rem; border: 1px solid var(--mem); background: var(--mem-s); border-radius: var(--r-m); } .d5-vars code { background: none; padding: 0; } .d5-vars b { font-variant-numeric: tabular-nums; }
+.d5-dim { opacity: .55; } .d5-way .node.on { box-shadow: 0 0 0 2px var(--accent); }
+
+/* repair */
+.d5-rep { display: grid; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r-m); padding: .6rem 0; overflow-x: auto; } .d5-rep button { display: flex; gap: .8rem; align-items: center; min-height: 1.95rem; width: 100%; min-width: max-content; padding: 0 1rem 0 0; border: 0; background: none; text-align: left; font: 400 .95rem/1.6 var(--mono); white-space: pre; color: var(--ink); cursor: pointer; }
+.d5-rep button:hover { background: var(--accent-soft); } .d5-rep .no { width: 2.6rem; text-align: right; color: var(--ink-2); flex: none; } .d5-rep .ok { background: var(--ok-soft); } .d5-rep .ok .ic { color: var(--ok); } .d5-rep .gap { height: .9rem; }
+
+/* store, load, remote */
+.d5-store { display: grid; gap: 1rem; } .d5-mem2, .d5-disk { display: grid; gap: .6rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); } .d5-mem2 > p, .d5-disk > p { grid-column: 1 / -1; font-weight: 600; color: var(--ink-2); } .d5-store .panel { padding: .8rem 1rem; } .d5-main { border-top: 3px solid var(--abap); } .d5-delta { border-top: 3px solid var(--warn); } .d5-mem2.off .panel { border-style: dashed; }
+.d5-rows { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; } .d5-rows li { padding: .2rem .7rem; border-radius: var(--r-s); background: var(--tab-s); border: 1px solid var(--line); } .d5-delta .d5-rows li { background: var(--warn-soft); }
+.d5-pick { display: flex; flex-wrap: wrap; gap: .5rem; } .d5-pick [aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.d5-rem { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 2fr); gap: 1rem; align-items: center; } .d5-two { display: grid; gap: .7rem; } .d5-rem .node b { font-size: 1.25rem; font-variant-numeric: tabular-nums; } .d5-bad { border-color: var(--bad); background: var(--bad-soft); } .d5-old { border-style: dashed; }
+
+@media (max-width: 760px) { .d5-rem { grid-template-columns: minmax(0, 1fr); } .d5-rem > .arr .ic { transform: rotate(90deg); } }
+@media (max-width: 480px) { .d5-mem2, .d5-disk { grid-template-columns: minmax(0, 1fr); } .d5-steps button span { font-size: .92rem; } }
+
+/* wide content on a laptop screen */
+@media (min-width: 761px) { [data-viz='day5Script'] .d4-two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } [data-viz='day5Script'] pre { font-size: .88rem; } }
+[data-viz='day5Preview'] .data th, [data-viz='day5Preview'] .data td { padding-inline: .35rem; font-size: .83rem; }

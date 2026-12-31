@@ -9,7 +9,7 @@
   AV.buildIndex = () => {
     const out = [], add = (cat, title, sub, hash, level, text) => out.push({ cat, title: AV.plain(title), sub: AV.plain(sub), hash, level: norm(level || 'Fundamental'), text: AV.plain(text || '') });
     AV.modules.forEach(m => m.topics.forEach(t => {
-      const cat = m.id === 'day4' ? 'Concepts' : 'Concepts';
+      const cat = 'Concepts';
       add(cat, t.title, m.title, `learn/${t.key}`, t.level, [t.lead, t.kw, (t.goals || []).join(' '), flat(t.blocks)].join(' '));
       t.blocks.filter(b => b.k === 'h').forEach(b => add(cat, b.text, `${m.title}: ${AV.plain(t.title)}`, `learn/${t.key}?s=${b.id}`, t.level, ''));
     }));

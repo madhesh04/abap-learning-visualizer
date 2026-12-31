@@ -1,19 +1,20 @@
 # Testing report
 
-Date: 30 December 2026. Browser: Chromium, opened from `index.html` without a server.
+Date: 31 December 2026. Browser: Chromium, opened from `index.html` without a server.
 
 ## Result
 
 | Test | Checks | Failed |
 | --- | --- | --- |
-| All pages at 1440, 820 and 375 pixels, light and dark | 3580 | 0 |
-| Internal links | 133 | 0 |
-| Search results and quiz links | 332 | 0 |
-| Features (list below) | 353 | 0 |
+| All pages at 1440, 820 and 375 pixels, light and dark | 4000 | 0 |
+| Internal links | 146 | 0 |
+| Search results and quiz links | 403 | 0 |
+| Features (list below) | 381 | 0 |
 | Day 4 module | 407 | 0 |
+| Day 5 module | 524 | 0 |
 | Browser console errors and warnings | none | |
 
-Features tested: menu, quick navigation, breadcrumb, back button, search with filters, annotation and type filters, line explanations, copy, reset, own student number, folds, 71 diagram interactions, every quiz question with its right answer, wrong answers, retry, score, progress after a reload, reset, dark mode, larger text, phone menu, and text contrast (WCAG AA) on 14 pages in both themes.
+Features tested: menu, quick navigation, breadcrumb, back button, search with filters, annotation and type filters, line explanations, copy, reset, own student number, folds, 92 diagram interactions, every quiz question with its right answer, wrong answers, retry, score, progress after a reload, reset, dark mode, larger text, phone menu, and text contrast (WCAG AA) on 18 pages in both themes.
 
 ## Problems found and fixed
 
@@ -25,9 +26,10 @@ Features tested: menu, quick navigation, breadcrumb, back button, search with fi
 
 ## Code examples
 
-- **89 ABAP and CDS examples** were parsed with abaplint for release 7.58. No errors. The table definitions, some access controls and service definitions have no parser there, so they were compared with the SAP documentation only.
-- **31 ABAP programs**, including the quiz questions "What does this code write?", were run in an ABAP emulator with a small database. The output matched the output shown on the site. Two of them read stand-in tables in place of the CDS views.
-- **Not run on a real SAP system.** The CDS views, access controls, extensions and the Day 4 programs need a check there. Expected previews were calculated from the sample data.
+- **99 ABAP and CDS examples** were parsed with abaplint for release 7.58. No errors. The table definitions, some access controls and service definitions have no parser there, so they were compared with the SAP documentation only.
+- **33 ABAP programs**, including the quiz questions "What does this code write?", were run in an ABAP emulator with a small database. The output matched the output shown on the site. Two of them read stand-in tables in place of the CDS views.
+- **Day 5.** The SQLScript blocks and the AMDP method bodies run only in SAP HANA. They were compared with SAP's SQLScript reference and AMDP documentation, not executed. The totals of the SELECT lesson were checked with the same query in SQLite. The two fill classes ran in the emulator.
+- **Not run on a real SAP system.** The CDS views, access controls, extensions, the Day 4 programs and the Day 5 AMDP classes need a check there. Expected previews were calculated from the sample data.
 
 ## Where the site differs from the brief
 

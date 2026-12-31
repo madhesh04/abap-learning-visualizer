@@ -3,10 +3,10 @@
   const { $, $$, t, esc, icon, grid } = AV, S = AV.shop, D4 = AV.d4, m = S.money, V = AV.viz;
   const seg = AV.segmented, on = AV.onSegmented;
   /* Read-only code that changes with the settings of a visualizer. */
-  const live = (host, name, text, lang = 'abap') => {
+  const live = (host, name, text, lang = 'abap', mark = () => '') => {
     const src = AV.suffix(text);
-    host.innerHTML = `<figure class="code"><figcaption><span class="langtag${lang === 'cds' ? ' l-cds' : ''}">${lang === 'cds' ? 'CDS' : 'ABAP'}</span><span class="fname">${esc(AV.suffix(name))}</span><span class="grow"></span><button class="btn ghost sm" data-d4copy>${icon('copy')}<span>Copy</span></button></figcaption>
-      <pre class="src" tabindex="0" aria-label="${esc(name)}">${AV.highlightLines(src, lang).map((l, i) => `<span class="ln"><span class="no" aria-hidden="true">${i + 1}</span><span class="tx">${l || ' '}</span></span>`).join('')}</pre></figure>`;
+    host.innerHTML = `<figure class="code"><figcaption><span class="langtag l-${lang}">${{ cds: 'CDS', sql: 'SQLScript', abap: 'ABAP' }[lang]}</span><span class="fname">${esc(AV.suffix(name))}</span><span class="grow"></span><button class="btn ghost sm" data-d4copy>${icon('copy')}<span>Copy</span></button></figcaption>
+      <pre class="src" tabindex="0" aria-label="${esc(name)}">${AV.highlightLines(src, lang).map((l, i) => `<span class="ln ${mark(i)}"><span class="no" aria-hidden="true">${mark(i) === 'd5-new' ? '+' : i + 1}</span><span class="tx">${l || ' '}</span></span>`).join('')}</pre></figure>`;
     $('[data-d4copy]', host).addEventListener('click', e => AV.copyText(src, e.currentTarget));
   };
   const field = (label, html) => `<div class="field"><span>${esc(label)}</span>${html}</div>`;
@@ -16,6 +16,8 @@
   const legend = items => `<p class="d4-legend">${items.map(([c, l]) => `<span><i class="${c}"></i>${esc(l)}</span>`).join('')}</p>`;
   /* A set of buttons where one is chosen; info is filled from the chosen entry. */
   const pickList = (root, sel, cb, first) => { const b = $$(sel, root); const go = x => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); cb(x.dataset.k); }; b.forEach(x => x.addEventListener('click', () => go(x))); const f = b.find(x => x.dataset.k === first); if (f) go(f); };
+
+  AV.d4ui = { live, field, select, check, nd, legend, pickList };   // also used by day5.js
 
   /* ---------- 1. SELECT and joins ---------- */
   V.day4Select = root => {
@@ -186,15 +188,16 @@
   };
 
   V.day4Hints = (root, a) => {
+    const key = 'hints' + (a.id || '');
     root.innerHTML = '<ol class="steps d4-hints"></ol><div class="row mid"><button class="btn" data-more></button><button class="btn ghost" data-hide>Hide all hints</button></div>';
     const draw = focus => {
-      const n = Math.min(D4.saved().hints, a.hints.length), b = $('[data-more]', root), h = $('[data-hide]', root);
+      const n = Math.min(D4.saved()[key] || 0, a.hints.length), b = $('[data-more]', root), h = $('[data-hide]', root);
       $('.d4-hints', root).innerHTML = a.hints.slice(0, n).map(x => `<li tabindex="-1">${t(x)}</li>`).join(''); $('.d4-hints', root).hidden = !n;
       b.hidden = n === a.hints.length; b.textContent = `Show hint ${n + 1} of ${a.hints.length}`; h.hidden = !n;
       if (focus) { const l = $$('li', root).pop(); (l || b).focus(); }
     };
-    $('[data-more]', root).addEventListener('click', () => { D4.save('hints', D4.saved().hints + 1); draw(true); });
-    $('[data-hide]', root).addEventListener('click', () => { D4.save('hints', 0); draw(true); }); draw();
+    $('[data-more]', root).addEventListener('click', () => { D4.save(key, (D4.saved()[key] || 0) + 1); draw(true); });
+    $('[data-hide]', root).addEventListener('click', () => { D4.save(key, 0); draw(true); }); draw();
   };
 
   /* The solution is added to the page only after a deliberate choice. */
@@ -216,11 +219,11 @@
   };
 
   /* ---------- 4. exam timer: the end time is stored, so leaving the page does not stop the clock ---------- */
-  const TK = 'abap-visualizer-day4-timer', LEN = { code: 40 * 60e3, review: 20 * 60e3 }, NAME = { code: 'Coding', review: 'Review', done: 'Finished' };
-  let mem = null;
+  const TK = id => `abap-visualizer-${id}-timer`, LEN = { code: 40 * 60e3, review: 20 * 60e3 }, NAME = { code: 'Coding', review: 'Review', done: 'Finished' };
+  const mem = {};
   const fresh = () => ({ phase: 'code', run: 'idle', end: 0, left: LEN.code, warned: '' });
-  const load = () => { let s = mem; try { s = JSON.parse(sessionStorage.getItem(TK)) || mem; } catch (e) { /* storage blocked: memory only */ } return s && NAME[s.phase] ? s : fresh(); };
-  const store = s => { mem = s; try { sessionStorage.setItem(TK, JSON.stringify(s)); } catch (e) { /* ignore */ } };
+  const load = id => { let s = mem[id]; try { s = JSON.parse(sessionStorage.getItem(TK(id))) || s; } catch (e) { /* storage blocked: memory only */ } return s && NAME[s.phase] ? s : fresh(); };
+  const save = (id, s) => { mem[id] = s; try { sessionStorage.setItem(TK(id), JSON.stringify(s)); } catch (e) { /* ignore */ } };
   /* moves a running timer to the phase that belongs to the current time */
   const settle = (s, now) => {
     const from = s.phase;
@@ -229,17 +232,17 @@
     if (s.run === 'running') s.left = Math.max(0, s.end - now);
     return from !== s.phase;
   };
-  V.day4Timer = root => {
-    let s = load(), tick = null;
+  V.day4Timer = (root, a = {}) => {
+    const id = a.id || 'day4', store = x => save(id, x); let s = load(id), tick = null;
     root.innerHTML = `<ol class="d4-phases">${Object.entries(NAME).map(([k, n]) => `<li data-p="${k}"><b>${n}</b><span>${k === 'done' ? 'compare and discuss' : LEN[k] / 60e3 + ' minutes'}</span></li>`).join('')}</ol>
       <div class="d4-clock"><span class="d4-time" role="timer" aria-live="off"></span><div class="d4-prog" aria-hidden="true"><i></i></div><p class="d4-now"></p></div>
       <div class="row d4-btns"><button class="btn primary" data-go></button><button class="btn" data-skip>Go to the review now</button><button class="btn" data-reset>${icon('reset')}<span>Reset</span></button></div>`;
-    const say = { code: 'Coding time. Write the view and the class.', review: 'Review time. Stop writing new code, check your solution.', done: 'Time is over. Now compare with the reference solution.' };
+    const say = { code: a.code || 'Coding time. Write the view and the class.', review: 'Review time. Stop writing new code, check your solution.', done: a.done || 'Time is over. Now compare with the reference solution.' };
     const paint = () => {
       const sec = Math.ceil(s.left / 1000), el = $('.d4-time', root), txt = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
       el.textContent = txt; el.setAttribute('aria-label', `${Math.floor(sec / 60)} minutes ${sec % 60} seconds left, ${NAME[s.phase]}`); el.classList.toggle('low', s.phase !== 'done' && s.left <= 5 * 60e3);
       $('.d4-prog i', root).style.width = (s.phase === 'done' ? 100 : 100 - s.left / LEN[s.phase] * 100) + '%';
-      $('.d4-now', root).textContent = s.phase === 'code' && s.run === 'idle' ? 'Ready. Press Start when the tables are filled.' : (s.run === 'paused' ? 'Paused. ' : '') + say[s.phase];
+      $('.d4-now', root).textContent = s.phase === 'code' && s.run === 'idle' ? a.ready || 'Ready. Press Start when the tables are filled.' : (s.run === 'paused' ? 'Paused. ' : '') + say[s.phase];
       $$('[data-p]', root).forEach(li => { const order = ['code', 'review', 'done'], i = order.indexOf(li.dataset.p), at = order.indexOf(s.phase); li.className = i === at ? 'on' : i < at ? 'past' : ''; i === at ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
       const go = $('[data-go]', root), label = s.run === 'running' ? 'Pause' : s.run === 'paused' ? 'Continue' : 'Start'; if (go.textContent !== label) go.textContent = label;
       go.hidden = s.phase === 'done'; $('[data-skip]', root).hidden = !(s.phase === 'code' && s.run !== 'idle');
@@ -388,20 +391,23 @@
   };
 
   /* ---------- 6. knowledge check ---------- */
-  let quiz = null;
-  V.day4Quiz = root => {
-    const Q = AV.d4Quiz, new_ = () => ({ i: 0, pick: [], end: false }); quiz = quiz || new_();
+  const state = {};
+  V.day4Quiz = (root, a = {}) => {
+    /* ids: the questions of this round. Round 0 has all of them, later rounds only the ones that were wrong. */
+    const set = a.set || 'd4Quiz', all = AV[set], topic = a.done || 'day4/check', bestKey = a.set ? 'best-' + set : 'best';
+    const new_ = (ids = all.map((q, i) => i), round = 0) => ({ i: 0, pick: [], end: false, ids, round }); let quiz = state[set] = state[set] || new_();
+    let Q = quiz.ids.map(i => all[i]); const begin = x => { quiz = state[set] = x; Q = quiz.ids.map(i => all[i]); draw(true); };
     const score = () => quiz.pick.filter((p, i) => p === Q[i].a).length;
-    const again = () => { quiz = new_(); draw(true); };
+    const again = () => begin(new_()), wrong = () => quiz.ids.filter((id, i) => quiz.pick[i] !== Q[i].a);
     const finish = () => {
-      quiz.end = true; const best = D4.saved().best || 0; D4.save('best', Math.max(best, score()));
-      AV.store.toggle('done', 'day4/check', true); AV.announce(`Finished. You have ${score()} of ${Q.length} right.`);
+      quiz.end = true; if (!quiz.round) D4.save(bestKey, Math.max(D4.saved()[bestKey] || 0, score()));
+      AV.store.toggle('done', topic, true); AV.announce(`Finished. You have ${score()} of ${Q.length} right.`);
       AV.render({ keep: true }); const h = $('.d4-quiz h4'); if (h) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); }
     };
     const draw = focus => {
       if (quiz.end) return result(focus);
       const q = Q[quiz.i], p = quiz.pick[quiz.i], done = p !== undefined, last = quiz.i === Q.length - 1;
-      root.innerHTML = `<div class="d4-quiz"><p class="d4-qtop"><span>Question ${quiz.i + 1} of ${Q.length}</span><span class="tag">${esc(q.area)}</span></p><div class="d4-prog" aria-hidden="true"><i style="width:${(quiz.i + (done ? 1 : 0)) / Q.length * 100}%"></i></div>
+      root.innerHTML = `<div class="d4-quiz"><p class="d4-qtop"><span>${quiz.round ? 'Correction: question' : 'Question'} ${quiz.i + 1} of ${Q.length}</span><span class="tag">${esc(q.area)}</span></p><div class="d4-prog" aria-hidden="true"><i style="width:${(quiz.i + (done ? 1 : 0)) / Q.length * 100}%"></i></div>
         <h4 tabindex="-1">${t(q.q)}</h4><div class="d4-opts" role="group" aria-label="Answers">${q.o.map((o, i) => { const c = done ? (i === q.a ? ' right' : i === p ? ' wrong' : ' rest') : ''; return `<button class="d4-opt${c}" data-i="${i}"${done ? ' disabled' : ''}><i>${'ABCD'[i]}</i><span>${t(o)}</span>${done && i === q.a ? `<em>${icon('check')}Right answer</em>` : done && i === p ? `<em>${icon('close')}Your answer</em>` : ''}</button>`; }).join('')}</div>
         ${done ? `<div class="note ${p === q.a ? 'rule' : 'warn'} d4-fb" tabindex="-1">${icon(p === q.a ? 'check' : 'warn')}<div><p class="nt">${p === q.a ? 'Correct' : 'Not correct'}</p>${p === q.a ? '' : `<p><strong>Your answer ${'ABCD'[p]}:</strong> ${t(q.why[p])}</p>`}<p><strong>Why ${'ABCD'[q.a]} is right:</strong> ${t(q.why[q.a])}</p></div></div><div><button class="btn primary" data-next>${last ? 'Show my result' : 'Next question'}</button></div>` : ''}</div>`;
       $$('[data-i]', root).forEach(b => b.addEventListener('click', () => { quiz.pick[quiz.i] = +b.dataset.i; draw(); $('.d4-fb', root).focus(); }));
@@ -410,10 +416,10 @@
     };
     const result = focus => {
       const s = score(), weak = D4.group(Q.map((q, i) => ({ q, i })).filter(x => quiz.pick[x.i] !== x.q.a), x => x.q.area);
-      root.innerHTML = `<div class="d4-quiz"><h4 tabindex="-1">Your result: ${s} of ${Q.length}</h4><p>${s === Q.length ? 'All answers are right. Well done.' : s >= 7 ? 'A good result. Read the topics below once more.' : 'Read the topics below again, then retry.'} The topic is marked as done. Your best result in this browser: ${D4.saved().best || s} of ${Q.length}.</p>
+      root.innerHTML = `<div class="d4-quiz"><h4 tabindex="-1">${quiz.round ? 'Correction' : 'Your result'}: ${s} of ${Q.length}</h4><p>${s === Q.length ? (quiz.round ? 'All mistakes are corrected. Well done.' : 'All answers are right. Well done.') : s >= Q.length * .7 ? 'A good result. Read the topics below once more.' : 'Read the topics below again, then retry.'} The topic is marked as done. Your best first try in this browser: ${D4.saved()[bestKey] || 0} of ${all.length}.</p>
         ${weak.length ? `<div class="panel"><h4>Weak topics</h4><ul class="dots">${weak.map(([a, x]) => `<li><strong>${esc(a)}</strong>: ${x.length} wrong. Read again: ${[...new Set(x.map(y => y.q.link))].map(l => `<a href="#/learn/${l}">${esc(anchor(l))}</a>`).join(', ')}</li>`).join('')}</ul></div>` : ''}
-        ${grid(['Question', 'Topic', 'Your answer', 'Right answer', 'Result'], Q.map((q, i) => [String(i + 1), q.area, 'ABCD'[quiz.pick[i]], 'ABCD'[q.a], quiz.pick[i] === q.a ? 'right' : 'wrong']), { caption: 'All answers', mark: (r, i) => quiz.pick[i] === Q[i].a ? 'hit' : 'miss' })}<div><button class="btn primary" data-again>${icon('reset')}<span>Try again</span></button></div></div>`;
-      $('[data-again]', root).addEventListener('click', again); if (focus) $('h4', root).focus();
+        ${grid(['Question', 'Topic', 'Your answer', 'Right answer', 'Result'], Q.map((q, i) => [String(quiz.ids[i] + 1), q.area, 'ABCD'[quiz.pick[i]], 'ABCD'[q.a], quiz.pick[i] === q.a ? 'right' : 'wrong']), { caption: 'All answers', mark: (r, i) => quiz.pick[i] === Q[i].a ? 'hit' : 'miss' })}<div class="row mid">${weak.length ? `<button class="btn primary" data-fix>${icon('check')}<span>Correct the wrong ${weak.length === 1 && wrong().length === 1 ? 'answer' : 'answers'} (${wrong().length})</span></button>` : ''}<button class="btn${weak.length ? '' : ' primary'}" data-again>${icon('reset')}<span>Try all again</span></button></div></div>`;
+      $('[data-again]', root).addEventListener('click', again); const fix = $('[data-fix]', root); if (fix) fix.addEventListener('click', () => begin(new_(wrong(), quiz.round + 1))); if (focus) $('h4', root).focus();
     };
     const anchor = l => { const [k, s] = l.split('?s='), h = AV.topics[k].blocks.find(b => b.k === 'h' && b.id === s); return h ? h.text : AV.topics[k].title; };
     draw();

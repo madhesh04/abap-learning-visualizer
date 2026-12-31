@@ -1,5 +1,8 @@
 const F={zd3_cust_00:[['CLIENT','X','CLNT',3,0],['CUSTOMER_ID','X','NUMC',4,0],['CUSTOMER_NAME','','CHAR',40,0],['CITY','','CHAR',30,0]],
 zd3_order_00:[['CLIENT','X','CLNT',3,0],['ORDER_ID','X','NUMC',6,0],['CUSTOMER_ID','','NUMC',4,0],['BOOK_TITLE','','CHAR',40,0],['QUANTITY','','INT4',10,0],['PRICE','','DEC',9,2],['ORDER_DATE','','DATS',8,0],['ORDER_STATUS','','CHAR',1,0]],
+zd5_course_00:[['CLIENT','X','CLNT',3,0],['COURSE_ID','X','CHAR',3,0],['COURSE_TITLE','','CHAR',40,0]],
+zd5_fee_00:[['CLIENT','X','CLNT',3,0],['RECEIPT_ID','X','NUMC',5,0],['COURSE_ID','','CHAR',3,0],['STUDENT_NAME','','CHAR',40,0],['AMOUNT','','DEC',9,2],['PAID_ON','','DATS',8,0],['FEE_STATUS','','CHAR',1,0]],
+zd5_itemord_00:[['CLIENT','X','CLNT',3,0],['ORDER_NO','X','NUMC',5,0],['ITEM','','CHAR',40,0],['QUANTITY','','INT4',10,0],['UNIT_PRICE','','DEC',9,2],['ORDER_DATE','','DATS',8,0],['ORDER_STATUS','','CHAR',1,0]],
 // stand-ins for the two CDS views, filled with the rows the views return
 zd3_i_customer_00:[['CUSTOMERID','X','NUMC',4,0],['CUSTOMERNAME','','CHAR',40,0],['CITY','','CHAR',30,0]],
 zd3_i_order_00:[['ORDERID','X','NUMC',6,0],['CUSTOMERNAME','','CHAR',40,0],['BOOKTITLE','','CHAR',40,0],['STATUSTEXT','','CHAR',9,0],['AMOUNT','','DEC',19,2]]};

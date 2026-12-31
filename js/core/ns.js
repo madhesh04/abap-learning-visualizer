@@ -24,14 +24,14 @@ AV.store = (() => {
     set(k, v) { data[k] = v; save(); },
     toggle(bucket, id, on) { if (on) data[bucket][id] = 1; else delete data[bucket][id]; save(); },
     resetProgress() { data.done = {}; data.steps = {}; data.quiz = {}; data.last = null; delete data.day4; save();
-      try { sessionStorage.removeItem('abap-visualizer-day4-timer'); } catch (e) { /* ignore */ } }
+      try { ['day4', 'day5'].forEach(d => sessionStorage.removeItem(`abap-visualizer-${d}-timer`)); } catch (e) { /* ignore */ } }
   };
 })();
 
 /* ---------- student number: every _00 object name follows it ---------- */
 AV.suffix = s => {
   const n = AV.store.get('suffix');
-  return n === '00' ? s : String(s).replace(/\b((?:ZD[34]|Z(?:CL|IF|X)_D[34])_[A-Z0-9_]*?)_00\b/gi, '$1_' + n);
+  return n === '00' ? s : String(s).replace(/\b((?:ZD[345]|Z(?:CL|IF|X)_D[345])_[A-Z0-9_]*?)_00\b/gi, '$1_' + n);
 };
 
 /* ---------- inline text: `code`, **bold**, [label](#/route or https://...) ---------- */

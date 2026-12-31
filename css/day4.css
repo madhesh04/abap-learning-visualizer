@@ -1,10 +1,10 @@
-/* Day 4 only. Everything else comes from the core classes and the colour variables. */
+/* Day 4 and Day 5. Everything else comes from the core classes and the colour variables. */
 .d4-say { color: var(--ink); background: var(--raise); border-left: 3px solid var(--accent); padding: .6rem .9rem; border-radius: var(--r-s); max-width: none !important; }
 .d4-two { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; } .d4-two > * { min-width: 0; }
 .d4-two th, .d4-two td { padding-inline: .6rem; }
-[data-viz^='day4'] [hidden] { display: none !important; }
+[data-viz^='day'] [hidden] { display: none !important; }
 /* names in tables stay in one piece, a wide table scrolls inside its frame */
-#view:has([data-viz^='day4']) td code { overflow-wrap: break-word; }
+#view:has([data-viz^='day']) td code { overflow-wrap: break-word; }
 .d4-code, .d4-res, .d4-src { min-width: 0; }
 .d4-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .93rem; color: var(--ink-2); } .d4-legend span { display: inline-flex; align-items: center; gap: .45rem; }
 .d4-legend i { width: 1rem; height: 1rem; border-radius: 3px; border: 1px solid var(--line-2); } .d4-legend .hit { background: var(--ok-soft); border-color: var(--ok); } .d4-legend .miss { background: var(--bad-soft); border-color: var(--bad); }
@@ -24,7 +24,7 @@
 
 /* student work */
 .d4-ed { width: 100%; } .d4-ed textarea { width: 100%; font: 400 .95rem/1.6 var(--mono); resize: vertical; background: var(--code-bg); padding: .7rem .9rem; tab-size: 2; } .d4-list { display: grid; }
-.d4-hints li:focus, .d4-quiz h4:focus, .d4-fb:focus, [data-viz^='day4'] .nt:focus, [data-viz^='day4'] h4:focus { outline: none; }
+.d4-hints li:focus, .d4-quiz h4:focus, .d4-fb:focus, [data-viz^='day'] .nt:focus, [data-viz^='day'] h4:focus { outline: none; }
 
 /* exam timer */
 .d4-phases { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } .d4-phases li { border: 1px solid var(--line); border-radius: var(--r-m); padding: .5rem .9rem; display: grid; color: var(--ink-2); } .d4-phases span { font-size: .92rem; }
@@ -56,10 +56,10 @@
 .d4-fb p + p { margin-top: .4rem; }
 
 @media (max-width: 760px) {
-  [data-viz^='day4'] > .row { align-items: flex-start; }
+  [data-viz^='day'] > .row { align-items: flex-start; }
   .d4-star { align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; gap: .6rem; } .d4-star svg { display: none; } .d4-star .node { grid-area: auto; } .d4-star .s-fact { grid-column: 1 / -1; order: -1; }
   .d4-assoc { grid-template-columns: minmax(0, 1fr); } .d4-assoc .arr .ic { transform: rotate(90deg); }
 }
 @media (max-width: 480px) { .d4-phases li { padding: .5rem .6rem; } .d4-phases span { font-size: .85rem; } .d4-opt { grid-template-columns: auto minmax(0, 1fr); } .d4-opt em { grid-column: 2; } .d4-vhf { flex-wrap: wrap; }
-  [data-viz^='day4'] .segc { display: flex; flex-wrap: wrap; } [data-viz^='day4'] .segc button { flex: 1 1 auto; box-shadow: 0 1px 0 var(--line-2); } [data-viz^='day4'] .d4-anno td:nth-child(n+3) { min-width: 10rem; }
+  [data-viz^='day'] .segc { display: flex; flex-wrap: wrap; } [data-viz^='day'] .segc button { flex: 1 1 auto; box-shadow: 0 1px 0 var(--line-2); } [data-viz^='day'] .d4-anno td:nth-child(n+3) { min-width: 10rem; }
 }

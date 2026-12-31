@@ -12,6 +12,7 @@
     { id: 'adv', title: 'Connect, calculate and extend', text: 'Joins, totals, associations and extensions.', mods: ['advanced', 'associations', 'extensions'] },
     { id: 'lab', title: 'Build the Book Shop', text: 'Put everything together in 13 steps in Eclipse.', lab: true },
     { id: 'day4', title: 'Day 4: go further', text: 'Analytical views, a coding challenge and timed exam practice.', mods: ['day4'] },
+    { id: 'day5', title: 'Day 5: SQLScript', text: 'Grow a SELECT step by step, then write SQLScript in AMDP methods and table functions.', mods: ['day5'] },
     { id: 'quiz', title: 'Check yourself', text: 'Questions with instant answers, and practical challenges.', quiz: true }
   ];
   const nextUp = () => {
@@ -38,14 +39,14 @@
         <div class="flow stackf">${STACK.map((s, i) => `${i ? `<span class="arr">${icon('chevron')}</span>` : ''}<a class="node ${s[0]}" href="#/${s[4]}"><small>${s[1]}</small><b>${esc(AV.suffix(s[3])).replace(/_/g, '_<wbr>')}</b><span>${s[2]}</span></a>`).join('')}</div></section>
       <h2>Dictionary and data</h2><ul class="mods">${m('ddic')}${m('tables')}${m('itabs')}${m('classes')}</ul>
       <h2>Core Data Services</h2><ul class="mods">${m('cds')}${m('advanced')}${m('associations')}${m('extensions')}</ul>
-      <h2>Look up and practise</h2><ul class="mods six">${card('annotations', 'Annotations Explorer', `${AV.annotations.length} annotations with values, examples and the place where they belong.`)}${card('types', 'Data Types Explorer', `${AV.types.length} types, with help to choose the right one.`)}${card('reference', 'Code Reference', 'All examples in one place. Click a line to read what it does.')}${card('lab', 'Practical Lab', 'Build the Book Shop in Eclipse, step by step.', l, 'steps done')}${card('quiz', 'Quiz & Assessment', 'Answers and reasons after each question.', q, 'correct')}${m('day4')}</ul></article>` };
+      <h2>Look up and practise</h2><ul class="mods six">${card('annotations', 'Annotations Explorer', `${AV.annotations.length} annotations with values, examples and the place where they belong.`)}${card('types', 'Data Types Explorer', `${AV.types.length} types, with help to choose the right one.`)}${card('reference', 'Code Reference', 'All examples in one place. Click a line to read what it does.')}${card('lab', 'Practical Lab', 'Build the Book Shop in Eclipse, step by step.', l, 'steps done')}${card('quiz', 'Quiz & Assessment', 'Answers and reasons after each question.', q, 'correct')}${m('day4')}${m('day5')}</ul></article>` };
   };
 
   AV.pages.roadmap = () => {
     const o = AV.overall(), n = nextUp(), q = quizP();
     const row = (href, label, on, sub) => `<li><a href="#/${href}"${'#/' + href === '#/' + n[0] ? ' class="nxt"' : ''}><i class="dot${on ? ' on' : ''}">${on ? icon('check') : ''}</i><span>${t(label)}</span>${sub || ''}${on ? '<span class="sr">done</span>' : ''}</a></li>`;
     return { title: 'Learning Roadmap', crumbs: [['Learning Roadmap']], html: `<article class="topic wide">
-      <header class="th"><h1>Learning Roadmap</h1><p class="lead">Seven stages, from the first data type to your own project. Each stage uses the one before it. You can still open any topic at any time.</p></header>
+      <header class="th"><h1>Learning Roadmap</h1><p class="lead">Eight stages, from the first data type to your own project. Each stage uses the one before it. You can still open any topic at any time.</p></header>
       <div class="row mid"><a class="btn primary" href="#/${n[0]}">${o.done ? 'Continue' : 'Start'}: ${t(n[1])}</a><span class="muted">${o.done} of ${o.total} done, ${o.pct}%</span></div>
       <ol class="road">${PHASES.map((p, i) => {
         const g = p.mods ? p.mods.map(id => { const m = mod(id), pr = AV.moduleProgress(id); return `<section><h3><a href="#/learn/${id}">${esc(m.title)}</a> <small>${pr.done} of ${pr.total}</small></h3><ul>${m.topics.map(x => row('learn/' + x.key, x.short || x.title, isDone(x.key), AV.levelTag(x.level))).join('')}</ul></section>`; }).join('')

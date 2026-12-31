@@ -11,22 +11,25 @@
   const CDS = words(`abstract access accesspolicy action aggregate all and annotate annotation any as asc association aspect authority avg between by case cast coalesce composition contract count cross currency_conversion custom default define desc distinct
     else end entity escape exact except exists expose extend extension filter foreign from function grant group having hierarchy implemented in inherit inherited initial inner interface intersect into is join key left like many max method min mapping
     not null of on one only or order outer parameters parent parameter pfcg_auth preserving privileged projection provider redirected returns right role root select service selection start siblings sum switchable table then to true type union unit_conversion user using value view virtual when where with false directory date period cache`);
+  const SQL = words(`and as asc at avg begin between break by call case cast count create csv declare default desc distinct do dummy else elseif end error exists file for from function group having if import in inner inout insert integer into is join language left like limit log
+    max min not null nvarchar decimal on or order out outer over partition procedure rank reads return returns round select set sql sqlscript string_agg sum table then top union virtual when where while with data`);
   const wrap = (c, s) => `<span class="t-${c}">${AV.esc(s)}</span>`;
   function tok(src, lang) {
-    const abap = lang === 'abap';
+    const abap = lang === 'abap', sql = lang === 'sql';
     const re = abap
       ? /(^[ \t]*\*.*$|"[^\n]*)|(\|(?:[^|\\\n]|\\.)*\||`[^`\n]*`|'(?:[^'\n]|'')*')|(@[A-Za-z_(][\w]*|@)|(<[A-Za-z_]\w*>)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*(?:-(?:data|methods|symbols?|check|corresponding))?)|([\s\S])/gm
+      : sql ? /(--[^\n]*)|('(?:[^'\n]|'')*'|"[^"\n]*")|(:[A-Za-z_]\w*)|(\?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|([\s\S])/gm
       : /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\n]|'')*')|(@<?[A-Za-z][\w.]*)|(#[A-Z_a-z]\w*)|(\b\d+(?:\.\d+)?\b)|(abap\.[a-z0-9_]+|\$[a-z]+\.[A-Za-z0-9_]+|\$?[A-Za-z_][\w]*)|([\s\S])/gm;
     return src.replace(re, (m, com, str, at, spec, num, word) => {
       if (com !== undefined) return wrap('com', m);
       if (str !== undefined) return wrap('str', m);
-      if (at !== undefined) return wrap(abap ? 'host' : 'ann', m);
-      if (spec !== undefined) return wrap(abap ? 'host' : 'enum', m);
+      if (at !== undefined) return wrap(abap || sql ? 'host' : 'ann', m);
+      if (spec !== undefined) return wrap(abap || sql ? 'host' : 'enum', m);
       if (num !== undefined) return wrap('num', m);
       if (word !== undefined) {
         const w = m.toLowerCase();
         if (/^(abap|\$parameters|\$projection|\$session)(\.|$)/.test(w)) return wrap('typ', m);
-        if ((abap ? ABAP : CDS).has(w) && !(abap && w === 'id')) return wrap('kw', m);
+        if ((abap ? ABAP : sql ? SQL : CDS).has(w) && !(abap && w === 'id')) return wrap('kw', m);
         if (/^(sy|syst)$/.test(w)) return wrap('typ', m);
         return AV.esc(m);
       }
