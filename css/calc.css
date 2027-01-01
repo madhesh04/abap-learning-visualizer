@@ -1,0 +1,18 @@
+/* Calculation views, CDS entity or SQL view, recap of the UI annotations. */
+.cv-canvas { display: grid; justify-items: center; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--raise); }
+.cv-row { display: flex; gap: 2.5rem; justify-content: center; width: 100%; } .cv-up { width: 2px; height: 1.1rem; background: var(--line-2); position: relative; }
+.cv-up::before { content: ''; position: absolute; left: -4px; top: 0; border: 5px solid transparent; border-top: 0; border-bottom-color: var(--ink-2); }
+.cv-node { display: grid; grid-template-columns: 1fr auto; gap: 0 .9rem; text-align: left; width: min(100%, 17rem); min-width: 0; padding: .45rem .9rem; border: 1px solid var(--line-2); border-left: 4px solid var(--cds); border-radius: var(--r-m); background: var(--surface); color: var(--ink); cursor: pointer; }
+.cv-node span { grid-column: 1; color: var(--ink-2); font-size: .92rem; overflow-wrap: anywhere; } .cv-node small { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--ink-2); white-space: nowrap; }
+.cv-node:hover { border-color: var(--accent); } .cv-node[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .cv-to, .cv-tc { border-left-color: var(--tab); } .cv-sem { border-left-color: var(--dic); }
+.cv-ent { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); } .cv-sys { display: grid; gap: .6rem; align-content: start; } .cv-sys h4 { font-size: 1rem; } .cv-sys ul { padding-left: 1.1rem; margin: 0; } .cv-sys .node { min-width: 0; }
+
+.ui-two { display: grid; gap: 1rem; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } .ui-page { padding: 1rem; display: grid; gap: .8rem; } .ui-page p { margin: 0; }
+.ui-p { font: inherit; text-align: left; color: var(--ink); background: var(--cds-s); border: 1px dashed var(--cds); border-radius: var(--r-s); padding: .3rem .6rem; min-height: 2.4rem; cursor: pointer; } .ui-p[aria-pressed='true'] { border-style: solid; border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+.ui-row { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; } .ui-in { min-width: 7rem; } .ui-sq { min-width: 2.4rem; display: grid; place-items: center; }
+.ui-tab { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; } .ui-tab > * { display: grid; gap: .35rem; padding: .4rem .6rem; align-content: start; } .ui-tab span { border-top: 1px solid var(--line); padding-top: .3rem; } .ui-y { color: var(--warn); font-weight: 600; } .ui-g { color: var(--ok); font-weight: 600; }
+.ui-col { display: grid; } .ui-pl { padding: .3rem .6rem; } .ui-col small { color: var(--ink-2); }
+@media (max-width: 760px) { .cv-ent, .ui-two { grid-template-columns: minmax(0, 1fr); } .cv-canvas { padding: .7rem .5rem; } .cv-row { gap: .5rem; } .cv-node { padding: .4rem .5rem; grid-template-columns: 1fr; } .cv-node small { grid-column: 1; grid-row: auto; } .ui-tab > * { padding: .3rem .35rem; } }
+
+/* class plan on the roadmap */
+.plang { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: .8rem; align-items: start; } .plang h3 { margin: 0; } .plang ul { list-style: none; margin: .5rem 0 0; padding: 0; } .plang li a { display: block; padding: .28rem 0; }

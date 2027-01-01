@@ -5,11 +5,12 @@
   "description": "Interactive ABAP and CDS lessons. The site itself needs no build and no dependencies.",
   "scripts": {
     "start": "python3 -m http.server 8080",
-    "test": "node tests/run.mjs && node tests/day4.mjs && node tests/day5.mjs",
+    "test": "node tests/run.mjs && node tests/day4.mjs && node tests/day5.mjs && node tests/day6.mjs",
     "test:pages": "node tests/run.mjs pages",
     "test:features": "node tests/run.mjs features",
     "test:day4": "node tests/day4.mjs",
     "test:day5": "node tests/day5.mjs",
+    "test:day6": "node tests/day6.mjs",
     "test:abap": "node tests/abap-syntax.mjs",
     "shots": "SHOTS=docs/screenshots node tests/run.mjs shots"
   },

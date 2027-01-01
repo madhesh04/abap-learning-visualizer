@@ -29,6 +29,19 @@
         B.table(['Annotation', 'Where the element appears'], [['`@UI.lineItem`', 'Column in the list'], ['`@UI.selectionField`', 'Filter field above the list'], ['`@UI.identification`', 'Field on the detail page, together with a facet']]),
         B.h('Layers'), B.p('From low to high: `#CORE`, `#LOCALIZATION`, `#INDUSTRY`, `#PARTNER`, `#CUSTOMER`. The highest layer wins. A customer can therefore change a column position of an SAP app without touching SAP’s extension.'),
         B.note('warn', 'If it does not activate', 'Check that the view has `@Metadata.allowExtensions: true` and is active, that every element exists in the view, and that `@UI.lineItem` has square brackets. Semantic annotations, for example for currencies, are not allowed here.')],
-      related: ['Annotation: lineItem|annotations/ui-lineitem', 'advanced/layers'], sources: ['annotate', 'fwanno'] }
+      related: ['Annotation: lineItem|annotations/ui-lineitem', 'advanced/layers'], sources: ['annotate', 'fwanno'] },
+    { id: 'recap', title: 'Recap: metadata extensions and UI annotations', short: 'Recap of UI annotations', level: 'Intermediate', lead: 'Look at the screen of an app first. Then name the annotation behind each part.',
+      goals: ['connect each part of the screen with its annotation', 'decide what belongs into the view and what into the extension', 'repair common mistakes'], kw: 'recap annotations for UI metadata extension headerInfo lineItem selectionField identification facet hidden valueHelpDefinition EndUserText label criticality fieldGroup day 3 day 4',
+      blocks: [B.viz('dayUiScreen', {}, 'Which annotation is it?', 'Select a marked part of the screen.'),
+        B.h('View or metadata extension?'),
+        B.table(['Annotation', 'Place', 'Reason'], [['`@UI...`', 'Metadata extension', 'It is about one app. It can change without touching the view.'], ['`@EndUserText.label`', 'Both are possible', 'A general label belongs into the view, a special text for one app into the extension'], ['`@Semantics...`', 'View', 'It describes the meaning of the data, for example amount and currency'], ['`@Consumption.valueHelpDefinition`', 'Both are possible', 'Often in the projection view or in its extension'], ['`@AccessControl...`, `@Analytics...`', 'View', 'They control the view itself']], 'Where does the annotation belong?'),
+        B.h('From the annotation to the screen'),
+        B.steps(['The **view** has `@Metadata.allowExtensions: true`.', 'The **metadata extension** contains the `@UI` annotations.', 'A **service definition** and a **service binding** publish the view with OData V4.', 'SAP **Fiori elements** reads rows and annotations and draws the screen.']),
+        B.note('info', 'No change in the data preview', 'F8 shows rows only. To see the effect of `@UI`, open the preview of the service binding.'),
+        B.h('Common mistakes'),
+        B.table(['What you see', 'Cause', 'Correction'], [['The list is empty of columns', 'No `@UI.lineItem`', 'Add it to each column you want to see'], ['The columns are in a strange order', 'Two elements with the same `position`', 'Use 10, 20, 30'], ['The detail page is empty', '`@UI.identification` without `@UI.facet`', 'Add one facet of the type `#IDENTIFICATION_REFERENCE`'], ['The extension cannot be activated', '`@Metadata.allowExtensions` is missing', 'Set it to `true` in the view and activate the view first'], ['An annotation has no effect', 'A higher layer overrides it', 'Look for another extension of the same view']], 'Mistakes and corrections'),
+        B.h('A complete example'), B.p('This is the extension of the Book Shop view again. Cover the explanations and say in your own words what each line does.'), B.code('ext-mde')],
+      exercise: { task: 'Write the extension for the customer view of the Book Shop: three columns in the list, a filter for the city, and one section on the detail page.', hint: 'You need `@UI.lineItem` three times, `@UI.selectionField` once, and a facet.' },
+      related: ['extensions/metadata', 'Annotations Explorer|annotations', 'day4/analytical'], sources: ['annotate', 'fwanno'] }
   ] });
 })();

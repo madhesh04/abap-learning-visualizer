@@ -12,9 +12,9 @@ Interactive lessons for ABAP Dictionary, internal tables, ABAP classes and Core 
 
 | Area | Content |
 | --- | --- |
-| Lessons | 10 modules with 65 topics, including Day 4: Advanced CDS and Day 5: SQLScript for ABAP developers |
+| Lessons | 12 modules with 81 topics, including calculation views, Day 4: Advanced CDS, Day 5: SQLScript for ABAP developers, and Day 6: AMDP II and modeling projects. The roadmap lists them by class day. |
 | Explorers | 21 annotations and 26 data types, with filters |
-| Practical Lab | The Book Shop project in 13 steps, and 16 common errors |
+| Practical Lab | The Book Shop project in 13 steps, and 18 common errors |
 | Code Reference | Every example, with an explanation for each line |
 | Quiz | 76 questions and 5 practical challenges in three levels |
 

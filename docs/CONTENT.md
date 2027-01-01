@@ -20,7 +20,7 @@ Classes: `.cols`, `.panel`, `.flow` with `.node` + `.arr`, `.row`, `.btn` (`prim
 Sample data and calculations: `AV.shop`. Never type a result by hand if it can be computed from it.
 
 ## Names
-Object names end in `_00` (`ZD3_CUST_00`, `ZCL_D3_FILL_00`, Day 4: `ZD4_...`, `ZCL_D4_...`, Day 5: `ZD5_...`, `ZCL_D5_...`). The site swaps `_00` for the student's number everywhere. Element names are CamelCase.
+Object names end in `_00` (`ZD3_CUST_00`, `ZCL_D3_FILL_00`, Day 4: `ZD4_...`, `ZCL_D4_...`, Day 5: `ZD5_...`, `ZCL_D5_...`, Day 6: `ZD6_...`, `ZCL_D6_...`, `ZCX_D6_...`). The site swaps `_00` for the student's number everywhere. Element names are CamelCase.
 
 ## Writing
 Plain, short sentences for beginners. No em-dashes. No "simply" or "just". Say what is release-dependent, RAP-specific or not runnable.
@@ -31,4 +31,5 @@ Plain, short sentences for beginners. No em-dashes. No "simply" or "just". Say w
 - A lab step is one entry of `AV.labSteps` in `js/data/project.js`: `id, title, object, layer, type, level, learn, errors, goal, blocks, check`.
 - A quiz question is one `add(...)` or `tf(...)` line in `js/data/quiz.js`. `a` is the index of the right answer, counted from 0. For `error` questions it is the wrong line. `why` is the explanation and `link` is the lesson.
 - A common error is one entry of `AV.errors` in `js/data/errors.js`. A search word is one row in `js/data/keywords.js`.
+- The table "Find a topic by class day" on the roadmap is `AV.plan` in `js/data/plan.js`: day, subtitle, and rows of `[label, 'module/topic?s=section']`.
 - After a change run `npm test` and `npm run test:abap`.
